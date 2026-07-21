@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#4f46e5">
+    <meta name="description" content="英単語フラッシュカード学習アプリ">
+    <title>英単語フラッシュカード</title>
+    
+    <!-- PWA マニフェスト -->
+    <link rel="manifest" href="manifest.json">
+    
+    <!-- カスタムCSS -->
+    <link rel="stylesheet" href="css/styles.css">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- アプリコンテナ -->
+    <div id="app" class="app-container">
+        <!-- ヘッダー -->
+        <header class="header">
+            <h1 class="logo">📚 英単語フラッシュカード</h1>
+            <div class="header-actions">
+                <button id="themeToggle" class="icon-btn" title="ダークモード切替" aria-label="テーマ切替">
+                    <span class="icon">🌓</span>
+                </button>
+                <button id="menuBtn" class="icon-btn" title="メニュー" aria-label="メニュー">
+                    <span class="icon">☰</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- メインナビゲーション -->
+        <nav id="mainNav" class="main-nav">
+            <ul>
+                <li><a href="#" data-page="home" class="active">ホーム</a></li>
+                <li><a href="#" data-page="list">単語一覧</a></li>
+                <li><a href="#" data-page="stats">統計</a></li>
+                <li><a href="#" data-page="settings">設定</a></li>
+            </ul>
+        </nav>
+
+        <!-- メインコンテンツエリア -->
+        <main id="mainContent" class="main-content">
+            <!-- ホーム画面 -->
+            <section id="homePage" class="page active">
+                <div class="page-header">
+                    <h2>学習範囲を選択</h2>
+                </div>
+                
+                <!-- 今日の目標 -->
+                <div class="today-goal card">
+                    <h3>🎯 今日の目標</h3>
+                    <div class="goal-settings">
+                        <label>
+                            目標問題数:
+                            <input type="number" id="dailyGoalCount" min="10" max="500" value="50">
+                        </label>
+                        <label>
+                            目標正答率:
+                            <input type="number" id="dailyGoalAccuracy" min="50" max="100" value="90">%
+                        </label>
+                    </div>
+                    <div class="goal-progress">
+                        <div class="progress-bar">
+                            <div id="goalProgressBar" class="progress-fill" style="width: 0%"></div>
+                        </div>
+                        <p id="goalProgressText">0 / 50問 (0%)</p>
+                    </div>
+                </div>
+
+                <!-- Lesson選択 -->
+                <div class="lesson-selection card">
+                    <h3>📖 Lesson選択</h3>
+                    <div id="lessonContainer" class="lesson-grid">
+                        <!-- JavaScriptで動的生成 -->
+                    </div>
+                    
+                    <!-- 全体選択オプション -->
+                    <div class="selection-options">
+                        <h4>まとめて学習</h4>
+                        <div class="checkbox-group">
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="selectAllLesson3">
+                                <span>Lesson3全部</span>
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="selectAllLesson4">
+                                <span>Lesson4全部</span>
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="selectAllLessons">
+                                <span>全Lesson</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- クイックスタート -->
+                <div class="quick-start card">
+                    <h3>⚡ クイックスタート</h3>
+                    <div class="quick-buttons">
+                        <button id="quickReview" class="btn btn-primary">苦手復習</button>
+                        <button id="quickWrong" class="btn btn-secondary">間違えた単語</button>
+                        <button id="quickFavorites" class="btn btn-accent">お気に入り</button>
+                        <button id="quickRandom" class="btn btn-info">完全ランダム</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 学習設定画面 -->
+            <section id="settingsPage" class="page">
+                <div class="page-header">
+                    <h2>学習設定</h2>
+                </div>
+                
+                <div class="settings-grid">
+                    <!-- 問題の向き -->
+                    <div class="setting-card card">
+                        <h3>🔄 問題の向き</h3>
+                        <div class="radio-group">
+                            <label class="radio-label">
+                                <input type="radio" name="questionDirection" value="enToJa" checked>
+                                <span>英語 → 日本語</span>
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="questionDirection" value="jaToEn">
+                                <span>日本語 → 英語</span>
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="questionDirection" value="random">
+                                <span>ランダム</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- 出題順 -->
+                    <div class="setting-card card">
+                        <h3>🔢 出題順</h3>
+                        <div class="radio-group">
+                            <label class="radio-label">
+                                <input type="radio" name="questionOrder" value="sequential" checked>
+                                <span>順番</span>
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="questionOrder" value="random">
+                                <span>ランダム</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- 学習対象 -->
+                    <div class="setting-card card">
+                        <h3>📝 学習対象</h3>
+                        <div class="radio-group">
+                            <label class="radio-label">
+                                <input type="radio" name="learningTarget" value="all" checked>
+                                <span>全部</span>
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="learningTarget" value="unlearned">
+                                <span>覚えていない単語</span>
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="learningTarget" value="difficult">
+                                <span>苦手だけ</span>
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="learningTarget" value="favorites">
+                                <span>お気に入りだけ</span>
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="learningTarget" value="wrong">
+                                <span>間違えた単語だけ</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- タイピングモード -->
+                    <div class="setting-card card">
+                        <h3>⌨️ タイピングモード</h3>
+                        <div class="toggle-setting">
+                            <label class="toggle-label">
+                                <input type="checkbox" id="typingModeToggle">
+                                <span class="toggle-switch"></span>
+                                <span>スペル入力モードを有効にする</span>
+                            </label>
+                            <p class="help-text">日本語→英語の問題でスペル入力を要求します</p>
+                        </div>
+                    </div>
+
+                    <!-- 自動再生 -->
+                    <div class="setting-card card">
+                        <h3>▶️ 自動再生</h3>
+                        <div class="radio-group">
+                            <label class="radio-label">
+                                <input type="radio" name="autoPlay" value="off" checked>
+                                <span>オフ</span>
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="autoPlay" value="3">
+                                <span>3秒</span>
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="autoPlay" value="5">
+                                <span>5秒</span>
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="autoPlay" value="10">
+                                <span>10秒</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="action-buttons">
+                    <button id="startLearning" class="btn btn-primary btn-large">学習を開始</button>
+                </div>
+            </section>
+
+            <!-- フラッシュカード画面 -->
+            <section id="flashcardPage" class="page">
+                <div class="flashcard-header">
+                    <button id="backToHome" class="btn btn-small">← 戻る</button>
+                    <div class="flashcard-stats">
+                        <span id="currentQuestionNum">1</span> / <span id="totalQuestions">50</span>
+                        <span class="stat-separator">|</span>
+                        <span class="accuracy-display">正答率：<span id="currentAccuracy">0</span>%</span>
+                    </div>
+                </div>
+
+                <!-- 進捗バー -->
+                <div class="progress-container">
+                    <div class="progress-bar-large">
+                        <div id="flashcardProgressBar" class="progress-fill" style="width: 0%"></div>
+                    </div>
+                </div>
+
+                <!-- フラッシュカード -->
+                <div class="flashcard-container">
+                    <div id="flashcard" class="flashcard">
+                        <div class="flashcard-inner">
+                            <div class="flashcard-front">
+                                <div class="card-label">問題</div>
+                                <div id="cardQuestion" class="card-question">Loading...</div>
+                                <div id="typingInputContainer" class="typing-input-container hidden">
+                                    <input type="text" id="typingInput" class="typing-input" placeholder="スペルを入力..." autocomplete="off">
+                                </div>
+                                <div class="card-hint">クリックまたはSpaceで答え表示</div>
+                            </div>
+                            <div class="flashcard-back">
+                                <div class="card-label">答え</div>
+                                <div id="cardAnswer" class="card-answer">Loading...</div>
+                                <div class="typing-result hidden" id="typingResult"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 回答ボタン -->
+                <div class="answer-buttons">
+                    <button id="btnForgot" class="btn btn-danger btn-large">
+                        <span class="btn-shortcut">2</span>
+                        まだ覚えていない
+                    </button>
+                    <button id="btnRemembered" class="btn btn-success btn-large">
+                        <span class="btn-shortcut">1</span>
+                        覚えた
+                    </button>
+                </div>
+
+                <!-- ナビゲーションボタン -->
+                <div class="navigation-buttons">
+                    <button id="btnPrev" class="btn btn-secondary">← 前へ</button>
+                    <button id="btnNext" class="btn btn-secondary">次へ →</button>
+                </div>
+
+                <!-- ショートカットガイド -->
+                <div class="shortcut-guide">
+                    <span>Space: 答え表示</span>
+                    <span>|</span>
+                    <span>←: 前へ</span>
+                    <span>|</span>
+                    <span>→: 次へ</span>
+                    <span>|</span>
+                    <span>1: 覚えた</span>
+                    <span>|</span>
+                    <span>2: まだ</span>
+                </div>
+            </section>
+
+            <!-- 終了画面 -->
+            <section id="resultPage" class="page">
+                <div class="page-header">
+                    <h2>🎉 学習完了!</h2>
+                </div>
+
+                <div class="result-summary card">
+                    <div class="result-grid">
+                        <div class="result-item">
+                            <div class="result-label">正答率</div>
+                            <div id="resultAccuracy" class="result-value">0%</div>
+                        </div>
+                        <div class="result-item">
+                            <div class="result-label">覚えた数</div>
+                            <div id="resultRemembered" class="result-value success">0</div>
+                        </div>
+                        <div class="result-item">
+                            <div class="result-label">間違えた数</div>
+                            <div id="resultWrong" class="result-value danger">0</div>
+                        </div>
+                        <div class="result-item">
+                            <div class="result-label">学習時間</div>
+                            <div id="resultTime" class="result-value">0:00</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="result-actions">
+                    <button id="reviewWrong" class="btn btn-danger">間違えた問題だけ復習</button>
+                    <button id="reviewDifficult" class="btn btn-warning">苦手だけ復習</button>
+                    <button id="reviewAll" class="btn btn-primary">もう一度</button>
+                    <button id="backToHomeFromResult" class="btn btn-secondary">ホームへ戻る</button>
+                </div>
+            </section>
+
+            <!-- 単語一覧画面 -->
+            <section id="listPage" class="page">
+                <div class="page-header">
+                    <h2>📋 単語一覧</h2>
+                </div>
+
+                <!-- 検索・フィルタ -->
+                <div class="search-filter card">
+                    <div class="search-box">
+                        <input type="text" id="searchInput" class="search-input" placeholder="英語・日本語で検索...">
+                        <select id="searchType" class="search-type">
+                            <option value="all">あいまい検索</option>
+                            <option value="english">英語のみ</option>
+                            <option value="japanese">日本語のみ</option>
+                        </select>
+                    </div>
+                    <div class="filter-options">
+                        <label>
+                            <input type="checkbox" id="filterUnlearned">
+                            未学習
+                        </label>
+                        <label>
+                            <input type="checkbox" id="filterDifficult">
+                            苦手
+                        </label>
+                        <label>
+                            <input type="checkbox" id="filterFavorites">
+                            お気に入り
+                        </label>
+                        <label>
+                            <input type="checkbox" id="filterLearned">
+                            覚えた
+                        </label>
+                    </div>
+                </div>
+
+                <!-- 単語テーブル -->
+                <div class="word-table-container card">
+                    <table class="word-table">
+                        <thead>
+                            <tr>
+                                <th>英語</th>
+                                <th>日本語</th>
+                                <th>Lesson</th>
+                                <th>Part</th>
+                                <th>状態</th>
+                                <th>アクション</th>
+                            </tr>
+                        </thead>
+                        <tbody id="wordTableBody">
+                            <!-- JavaScriptで動的生成 -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- 統計画面 -->
+            <section id="statsPage" class="page">
+                <div class="page-header">
+                    <h2>📊 統計</h2>
+                </div>
+
+                <!-- 総合統計 -->
+                <div class="stats-overview card">
+                    <h3>総合統計</h3>
+                    <div class="stats-grid">
+                        <div class="stat-box">
+                            <div class="stat-label">総単語数</div>
+                            <div id="statTotalWords" class="stat-value">0</div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="stat-label">学習済み</div>
+                            <div id="statLearned" class="stat-value">0</div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="stat-label">未学習</div>
+                            <div id="statUnlearned" class="stat-value">0</div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="stat-label">苦手数</div>
+                            <div id="statDifficult" class="stat-value">0</div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="stat-label">お気に入り数</div>
+                            <div id="statFavorites" class="stat-value">0</div>
+                        </div>
+                        <div class="stat-box">
+                            <div class="stat-label">総合正答率</div>
+                            <div id="statAccuracy" class="stat-value">0%</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 苦手ランキング -->
+                <div class="stats-ranking card">
+                    <h3>😓 苦手ランキング TOP10</h3>
+                    <ol id="difficultyRanking" class="ranking-list">
+                        <!-- JavaScriptで動的生成 -->
+                    </ol>
+                </div>
+
+                <!-- Lesson別正答率 -->
+                <div class="stats-by-lesson card">
+                    <h3>📖 Lesson別正答率</h3>
+                    <div id="lessonStats" class="lesson-stats">
+                        <!-- JavaScriptで動的生成 -->
+                    </div>
+                </div>
+
+                <!-- 学習履歴グラフ -->
+                <div class="stats-history card">
+                    <h3>📈 学習履歴</h3>
+                    <canvas id="historyChart" width="400" height="200"></canvas>
+                </div>
+            </section>
+        </main>
+
+        <!-- フッター -->
+        <footer class="footer">
+            <p>&copy; 2024 英単語フラッシュカード</p>
+        </footer>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="js/app.js"></script>
+</body>
+</html>
