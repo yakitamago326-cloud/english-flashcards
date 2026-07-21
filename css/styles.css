@@ -424,33 +424,50 @@ body {
 }
 
 .btn-success {
-    background-color: var(--success-color);
+    background: linear-gradient(135deg, var(--success-color) 0%, #059669 100%);
     color: white;
+    font-weight: 600;
+    box-shadow: 0 2px 4px rgba(16, 185, 129, 0.3);
 }
 
 .btn-danger {
-    background-color: var(--danger-color);
+    background: linear-gradient(135deg, var(--danger-color) 0%, #dc2626 100%);
     color: white;
+    font-weight: 600;
+    box-shadow: 0 2px 4px rgba(239, 68, 68, 0.3);
 }
 
 .btn-warning {
-    background-color: var(--warning-color);
+    background: linear-gradient(135deg, var(--warning-color) 0%, #d97706 100%);
     color: white;
+    font-weight: 600;
+    box-shadow: 0 2px 4px rgba(245, 158, 11, 0.3);
 }
 
 .btn-accent {
-    background-color: var(--accent-color);
+    background: linear-gradient(135deg, var(--accent-color) 0%, #7c3aed 100%);
     color: white;
+    font-weight: 600;
+    box-shadow: 0 2px 4px rgba(139, 92, 246, 0.3);
 }
 
 .btn-info {
-    background-color: var(--info-color);
+    background: linear-gradient(135deg, var(--info-color) 0%, #2563eb 100%);
     color: white;
+    font-weight: 600;
+    box-shadow: 0 2px 4px rgba(59, 130, 246, 0.3);
 }
 
 .btn-large {
-    padding: 0.875rem 2rem;
-    font-size: 1rem;
+    padding: 1rem 2.5rem;
+    font-size: 1.1rem;
+    font-weight: 600;
+    transition: all var(--transition-normal);
+}
+
+.btn-large:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
 }
 
 .btn-small {
@@ -576,33 +593,46 @@ body {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 1rem;
+    margin-bottom: 1.5rem;
+    padding: 1rem;
+    background-color: var(--bg-secondary);
+    border-radius: var(--border-radius-sm);
+    box-shadow: var(--shadow-sm);
 }
 
 .flashcard-stats {
-    font-size: 0.875rem;
+    font-size: 0.9rem;
     color: var(--text-secondary);
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    flex-wrap: wrap;
 }
 
 .stat-separator {
-    margin: 0 0.75rem;
+    margin: 0 0.5rem;
     color: var(--border-color);
 }
 
 .accuracy-display {
-    font-weight: 600;
+    font-weight: 700;
     color: var(--primary-color);
+    background-color: rgba(79, 70, 229, 0.1);
+    padding: 0.25rem 0.75rem;
+    border-radius: var(--border-radius-sm);
 }
 
 .progress-container {
     margin-bottom: 1.5rem;
+    padding: 0 0.5rem;
 }
 
 .progress-bar-large {
-    height: 8px;
+    height: 10px;
     background-color: var(--bg-primary);
-    border-radius: 4px;
+    border-radius: 5px;
     overflow: hidden;
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.1);
 }
 
 .flashcard-container {
@@ -612,12 +642,12 @@ body {
 
 .flashcard {
     width: 100%;
-    max-width: 500px;
-    height: 300px;
+    max-width: 600px;
+    height: 350px;
     margin: 0 auto;
     position: relative;
     transform-style: preserve-3d;
-    transition: transform 0.6s;
+    transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
     cursor: pointer;
 }
 
@@ -626,7 +656,7 @@ body {
 }
 
 .flashcard-inner {
-    position: relative;
+    position: absolute;
     width: 100%;
     height: 100%;
     text-align: center;
@@ -637,37 +667,41 @@ body {
     position: absolute;
     width: 100%;
     height: 100%;
+    -webkit-backface-visibility: hidden;
     backface-visibility: hidden;
     background-color: var(--bg-card);
     border-radius: var(--border-radius);
-    border: 1px solid var(--border-color);
+    border: 2px solid var(--border-color);
     box-shadow: var(--shadow-lg);
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    padding: 1.5rem;
+    padding: 2rem;
 }
 
 .flashcard-back {
     transform: rotateY(180deg);
-    background-color: var(--bg-secondary);
+    background: linear-gradient(135deg, var(--bg-secondary) 0%, var(--bg-card) 100%);
+    border-color: var(--primary-color);
 }
 
 .card-label {
-    font-size: 0.75rem;
+    font-size: 0.8rem;
     color: var(--text-muted);
     text-transform: uppercase;
-    letter-spacing: 0.05em;
+    letter-spacing: 0.1em;
     margin-bottom: 1rem;
+    font-weight: 600;
 }
 
 .card-question,
 .card-answer {
-    font-size: 1.5rem;
-    font-weight: 600;
+    font-size: 1.75rem;
+    font-weight: 700;
     color: var(--text-primary);
-    line-height: 1.4;
+    line-height: 1.5;
+    word-break: break-word;
 }
 
 .card-answer {
@@ -675,9 +709,12 @@ body {
 }
 
 .card-hint {
-    font-size: 0.75rem;
+    font-size: 0.8rem;
     color: var(--text-muted);
-    margin-top: 1rem;
+    margin-top: 1.5rem;
+    padding: 0.5rem 1rem;
+    background-color: var(--bg-secondary);
+    border-radius: var(--border-radius-sm);
 }
 
 /* タイピング入力 */
@@ -729,20 +766,29 @@ body {
     display: flex;
     gap: 1rem;
     justify-content: center;
-    margin-bottom: 1rem;
+    margin-bottom: 1.5rem;
+    flex-wrap: wrap;
 }
 
 .navigation-buttons {
     display: flex;
     gap: 1rem;
     justify-content: center;
-    margin-bottom: 1rem;
+    margin-bottom: 1.5rem;
+    flex-wrap: wrap;
 }
 
 .shortcut-guide {
     text-align: center;
-    font-size: 0.75rem;
-    color: var(--text-muted);
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    padding: 0.75rem 1rem;
+    background-color: var(--bg-secondary);
+    border-radius: var(--border-radius-sm);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem;
 }
 
 /* ============================================
@@ -1096,7 +1142,8 @@ body {
     }
     
     .parts-grid {
-        grid-template-columns: repeat(4, 1fr);
+        grid-template-columns: repeat(2, 1fr);
+        gap: 0.5rem;
     }
     
     .settings-grid {
@@ -1104,24 +1151,42 @@ body {
     }
     
     .flashcard {
-        height: 250px;
+        height: 280px;
+        max-width: 100%;
     }
     
     .card-question,
     .card-answer {
-        font-size: 1.25rem;
+        font-size: 1.4rem;
     }
     
     .answer-buttons {
         flex-direction: column;
     }
     
+    .answer-buttons .btn-large,
+    .navigation-buttons .btn {
+        width: 100%;
+    }
+    
     .result-grid {
-        grid-template-columns: 1fr 1fr;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1rem;
     }
     
     .stats-grid {
         grid-template-columns: repeat(3, 1fr);
+    }
+    
+    .flashcard-header {
+        flex-direction: column;
+        gap: 0.75rem;
+        align-items: flex-start;
+    }
+    
+    .flashcard-stats {
+        width: 100%;
+        justify-content: center;
     }
 }
 

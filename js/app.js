@@ -801,6 +801,7 @@ const FlashcardManager = {
 
         const direction = AppState.settings.questionDirection;
         let question, answer;
+        let questionText, answerText;
 
         // 問題の向きを決定
         if (direction === 'random') {
