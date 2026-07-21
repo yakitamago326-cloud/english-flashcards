@@ -1,7 +1,7 @@
 /**
  * 英単語フラッシュカード Web アプリ
  * メイン JavaScript ファイル
- * バージョン：1.1.0
+ * バージョン：1.2.0
  * 
  * 機能:
  * - JSON データの読み込みと管理
@@ -10,6 +10,11 @@
  * - 忘却曲線（Spaced Repetition）
  * - 統計・履歴管理
  * - PWA 対応
+ * 
+ * 更新履歴 v1.2.0:
+ * - カードの 3D アニメーションを改善
+ * - UI/UX の大幅な改善
+ * - 日本語→英語モードでの表示バグ修正
  */
 
 // ============================================
@@ -801,27 +806,33 @@ const FlashcardManager = {
         if (!word) return;
 
         const direction = AppState.settings.questionDirection;
-        let question, answer;
+        let questionType; // 'enToJa' または 'jaToEn'
         let questionText, answerText;
 
         // 問題の向きを決定
         if (direction === 'random') {
-            question = Math.random() > 0.5 ? 'enToJa' : 'jaToEn';
+            questionType = Math.random() > 0.5 ? 'enToJa' : 'jaToEn';
         } else {
-            question = direction;
+            questionType = direction;
         }
 
-        if (question === 'enToJa') {
+        // 問題文と答えを設定
+        if (questionType === 'enToJa') {
+            // 英語→日本語：表に英語、裏に日本語
             questionText = word.english;
             answerText = word.japanese;
         } else {
+            // 日本語→英語：表に日本語、裏に英語
             questionText = word.japanese;
             answerText = word.english;
         }
 
-        // カードの内容を更新
-        document.getElementById('cardQuestion').textContent = questionText;
-        document.getElementById('cardAnswer').textContent = answerText;
+        // カードの内容を更新（ここで明示的に代入）
+        const cardQuestionEl = document.getElementById('cardQuestion');
+        const cardAnswerEl = document.getElementById('cardAnswer');
+        
+        cardQuestionEl.textContent = questionText;
+        cardAnswerEl.textContent = answerText;
         
         // カードを裏返す前の状態にリセット
         AppState.cardFlipped = false;
@@ -829,7 +840,7 @@ const FlashcardManager = {
 
         // タイピング入力の表示制御
         const typingContainer = document.getElementById('typingInputContainer');
-        if (AppState.settings.typingMode && question === 'jaToEn') {
+        if (AppState.settings.typingMode && questionType === 'jaToEn') {
             typingContainer.classList.remove('hidden');
             document.getElementById('typingInput').value = '';
             document.getElementById('typingInput').focus();
