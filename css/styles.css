@@ -642,12 +642,10 @@ body {
 
 .flashcard {
     width: 100%;
-    max-width: 600px;
-    height: 350px;
+    max-width: 650px;
+    height: 400px;
     margin: 0 auto;
-    position: relative;
-    transform-style: preserve-3d;
-    transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    perspective: 1200px;
     cursor: pointer;
 }
 
@@ -656,10 +654,12 @@ body {
 }
 
 .flashcard-inner {
-    position: absolute;
+    position: relative;
     width: 100%;
     height: 100%;
     text-align: center;
+    transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    transform-style: preserve-3d;
 }
 
 .flashcard-front,
@@ -677,13 +677,23 @@ body {
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    padding: 2rem;
+    padding: 2.5rem;
+}
+
+.flashcard-front {
+    transform: rotateY(0deg);
+    background: linear-gradient(135deg, var(--bg-card) 0%, var(--bg-secondary) 100%);
 }
 
 .flashcard-back {
     transform: rotateY(180deg);
-    background: linear-gradient(135deg, var(--bg-secondary) 0%, var(--bg-card) 100%);
-    border-color: var(--primary-color);
+    background: linear-gradient(135deg, var(--primary-color) 0%, var(--accent-color) 100%);
+    border-color: transparent;
+}
+
+.flashcard-back .card-label,
+.flashcard-back .card-answer {
+    color: #ffffff;
 }
 
 .card-label {
@@ -697,15 +707,17 @@ body {
 
 .card-question,
 .card-answer {
-    font-size: 1.75rem;
+    font-size: 2.2rem;
     font-weight: 700;
     color: var(--text-primary);
-    line-height: 1.5;
+    line-height: 1.4;
     word-break: break-word;
+    max-width: 95%;
 }
 
 .card-answer {
     color: var(--primary-color);
+    font-size: 2rem;
 }
 
 .card-hint {
